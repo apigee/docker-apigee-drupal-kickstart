@@ -85,6 +85,8 @@ To run `drush` commands or access the container's shell for debugging, you can c
 
 All sensitive configuration is managed in the `database.env` and `application.env` files located in the `base/` directory.
 
+> **Important (`DRUPAL_TRUSTED_HOST_PATTERNS`):** By default, Drupal only accepts `localhost`, `127.0.0.1`, and `[::1]` in the `Host` header. Before accessing the portal through your LoadBalancer IP or custom domain, add `DRUPAL_TRUSTED_HOST_PATTERNS` to `base/application.env` with comma-separated regex patterns matching your expected host(s) (for example, `DRUPAL_TRUSTED_HOST_PATTERNS=^portal\.example\.com$` or `DRUPAL_TRUSTED_HOST_PATTERNS=^35\.222\.111\.222$`). Kubernetes `/health-check` probes are served directly by Nginx and are unaffected.
+
 To change a configuration value:
 
 1.  Update the desired value in the appropriate `.env` file in the `base/` directory.
