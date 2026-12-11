@@ -15,12 +15,15 @@
 FROM composer:2 AS composer
 
 FROM php:8.3-fpm
+# DRUPAL_TRUSTED_HOST_PATTERNS accepts comma-separated regex patterns
+# (defaults to localhost, 127.0.0.1, and [::1] in settings.php when empty).
 ENV DRUPAL_DATABASE_NAME=devportal \
     DRUPAL_DATABASE_USER=dbuser \
     DRUPAL_DATABASE_PASSWORD=dbpass \
     DRUPAL_DATABASE_HOST=localhost \
     DRUPAL_DATABASE_PORT=3306 \
     DRUPAL_DATABASE_DRIVER=mysql \
+    DRUPAL_TRUSTED_HOST_PATTERNS="" \
     ADMIN_USER=admin \
     ADMIN_PASS=admin \
     AUTO_INSTALL_PORTAL=false

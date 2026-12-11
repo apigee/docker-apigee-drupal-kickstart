@@ -36,3 +36,25 @@ if (!file_exists($salt_file)) {
     file_put_contents($salt_file, \Drupal\Component\Utility\Crypt::randomBytesBase64(55));
 }
 $settings['hash_salt'] = file_get_contents($salt_file);
+
+// Configure trusted host patterns to prevent HTTP Host-header injection.
+// Set DRUPAL_TRUSTED_HOST_PATTERNS as a comma-separated list of regex patterns
+// (e.g. "^portal\.example\.com$,^www\.portal\.example\.com$").
+$trusted_host_patterns_env = getenv('DRUPAL_TRUSTED_HOST_PATTERNS');
+$trusted_host_patterns = [];
+if ($trusted_host_patterns_env !== FALSE && trim($trusted_host_patterns_env) !== '') {
+    $trusted_host_patterns = array_values(array_filter(
+        array_map('trim', explode(',', $trusted_host_patterns_env)),
+        static function (string $pattern): bool {
+            return $pattern !== '';
+        }
+    ));
+}
+if (empty($trusted_host_patterns)) {
+    $trusted_host_patterns = [
+        '^localhost$',
+        '^127\.0\.0\.1$',
+        '^\[::1\]$',
+    ];
+}
+$settings['trusted_host_patterns'] = $trusted_host_patterns;

@@ -37,6 +37,8 @@ This setup uses Docker Compose to run the Drupal portal and a MariaDB database i
 1.  **Configure your Apigee instance**:
     Update the details of your Apigee Edge instance in the `apigee.env` file. Adjust the values of any other variables as needed.
 
+    > **Trusted Host Patterns (`DRUPAL_TRUSTED_HOST_PATTERNS`):** To protect against HTTP Host-header injection, `settings.php` restricts accepted `Host` headers to `localhost`, `127.0.0.1`, and `[::1]` by default. If you access the portal via a custom hostname or external IP (for example, on Kubernetes or GCE), set `DRUPAL_TRUSTED_HOST_PATTERNS` to a comma-separated list of regex patterns (e.g., `DRUPAL_TRUSTED_HOST_PATTERNS=^portal\.example\.com$,^www\.portal\.example\.com$`).
+
 2.  **Choose a startup script**:
 
     -   `./start.sh`: This script will **build the Docker image** from the `Dockerfile` and then start the containers. It sets the `AUTO_INSTALL_PORTAL=true` environment variable, which will automatically install the Drupal site with the Apigee Kickstart profile. This is recommended for the first time you run the setup.
